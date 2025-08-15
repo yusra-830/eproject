@@ -1,0 +1,74 @@
+<?php
+// Receptionist Navigation
+?>
+<nav class="navbar navbar-expand-lg navbar-dark receptionist-navbar">
+    <div class="container-fluid d-flex justify-content-between align-items-center">
+
+        <!-- Left: Logo -->
+        <a class="navbar-brand d-flex align-items-center" href="dashboard.php">
+            <img src="img/logo.png" alt="Logo" class="receptionist-logo">
+        </a>
+
+        <!-- Center: Menu Links -->
+        <div class="collapse navbar-collapse justify-content-center" id="recepNavbar">
+            <ul class="navbar-nav mb-0">
+                <li class="nav-item"><a class="nav-link" href="dashboard.php">Dashboard</a></li>
+                <li class="nav-item"><a class="nav-link" href="manage_bookings.php">Manage Bookings</a></li>
+                <li class="nav-item"><a class="nav-link" href="manage_customers.php">Manage Customers</a></li>
+                <li class="nav-item"><a class="nav-link" href="payments.php">Payments</a></li>
+                <li class="nav-item"><a class="nav-link" href="services.php">Service List</a></li>
+            </ul>
+        </div>
+
+        <!-- Right: User Info + Logout -->
+        <div class="d-flex align-items-center">
+            <span class="navbar-text me-3 text-white">
+                Logged in as: <strong><?php echo $_SESSION['name']; ?></strong>
+            </span>
+            <a href="../logout.php" class="btn btn-sm btn-danger">Logout</a>
+        </div>
+    </div>
+</nav>
+
+<!-- Custom Styles -->
+<style>
+    /* Gradient Background */
+    .receptionist-navbar {
+        background: linear-gradient(90deg, #d894b1ff, #cea0dbff);
+        box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+    }
+
+    /* Logo */
+    .receptionist-logo {
+        width: 190px;
+        object-fit: cover;
+        margin-top: 6px;
+    }
+
+    /* Nav Links */
+    .receptionist-navbar .nav-link {
+        color: white !important;
+        font-weight: 500;
+        padding: 8px 15px;
+        transition: background 0.3s ease;
+    }
+
+    .receptionist-navbar .nav-link:hover {
+        background: rgba(255, 255, 255, 0.15);
+        border-radius: 5px;
+    }
+
+    /* User text */
+    .receptionist-navbar .navbar-text {
+        font-size: 0.95rem;
+    }
+
+    /* Toggle styling for mobile */
+    .navbar-toggler {
+        border-color: rgba(255,255,255,0.4);
+    }
+
+    .navbar-toggler-icon {
+        background-image: url("data:image/svg+xml;charset=utf8,%3Csvg viewBox='0 0 30 30' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath stroke='white' stroke-width='2' stroke-linecap='round' stroke-miterlimit='10' d='M4 7h22M4 15h22M4 23h22'/%3E%3C/svg%3E");
+    }
+</style>
